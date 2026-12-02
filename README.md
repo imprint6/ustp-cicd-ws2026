@@ -3,6 +3,7 @@
 [![Build](https://github.com/imprint6/ustp-cicd-ws2026/actions/workflows/build.yml/badge.svg?event=push)](https://github.com/imprint6/ustp-cicd-ws2026/actions/workflows/build.yml)
 [![Publish](https://github.com/imprint6/ustp-cicd-ws2026/actions/workflows/publish.yml/badge.svg)](https://github.com/imprint6/ustp-cicd-ws2026/actions/workflows/publish.yml)
 [![Release](https://github.com/imprint6/ustp-cicd-ws2026/actions/workflows/release.yml/badge.svg)](https://github.com/imprint6/ustp-cicd-ws2026/actions/workflows/release.yml)
+[![Spellcheck](https://github.com/imprint6/ustp-cicd-ws2026/actions/workflows/spellcheck.yml/badge.svg)](https://github.com/imprint6/ustp-cicd-ws2026/actions/workflows/spellcheck.yml)
 [![Coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/imprint6/ustp-cicd-ws2026/badges/coverage-badge.json)](https://github.com/imprint6/ustp-cicd-ws2026/actions/workflows/build.yml)
 
 A browser-based Tetris web application built with TypeScript and Vite.
