@@ -14,15 +14,13 @@ jobs:
       pull-requests: write
     uses: ./.github/workflows/build.yml
 
-  deploy:
+  prepare-pages:
     needs: call-build
     runs-on: ubuntu-latest
     permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      actions: read
+      contents: read
+      pages: read
 
     steps:
       - name: Download build artifacts
@@ -39,6 +37,17 @@ jobs:
         with:
           path: dist
 
+  deploy:
+    needs: prepare-pages
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
