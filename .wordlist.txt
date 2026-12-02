@@ -12,3 +12,5 @@ npm
 js
 readme
 dependabot
+https
+ws
