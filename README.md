@@ -1,31 +1,60 @@
-# Vector Blocks
+# USTP CI/CD Tetris
 
-A polished, browser-playable Tetris game built with TypeScript. Stack pieces, clear lines, and see how long you can keep the board alive.
+[![Build](https://github.com/imprint6/ustp-cicd-ws2026/actions/workflows/build.yml/badge.svg?event=push)](https://github.com/imprint6/ustp-cicd-ws2026/actions/workflows/build.yml)
+[![Publish](https://github.com/imprint6/ustp-cicd-ws2026/actions/workflows/publish.yml/badge.svg)](https://github.com/imprint6/ustp-cicd-ws2026/actions/workflows/publish.yml)
+[![Release](https://github.com/imprint6/ustp-cicd-ws2026/actions/workflows/release.yml/badge.svg)](https://github.com/imprint6/ustp-cicd-ws2026/actions/workflows/release.yml)
+[![Coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/imprint6/ustp-cicd-ws2026/badges/coverage-badge.json)](https://github.com/imprint6/ustp-cicd-ws2026/actions/workflows/build.yml)
 
-## Run locally
+A browser-based Tetris web application built with TypeScript and Vite.
 
-```sh
+## Live Demo
+
+Play the latest published version on GitHub Pages:
+[https://imprint6.github.io/ustp-cicd-ws2026/](https://imprint6.github.io/ustp-cicd-ws2026/)
+
+## Local Development
+
+### Prerequisites
+
+- Node.js (version 22 or newer)
+- npm
+
+### Install Dependencies
+
+```bash
 npm install
+```
+
+### Run Development Server
+
+```bash
 npm run dev
 ```
 
-Vite prints a local URL where you can play. To create and preview a production build:
+### Build Application
 
-```sh
+Compiles TypeScript and creates the production bundle in `dist/`:
+
+```bash
 npm run build
+```
+
+Preview the production build locally:
+
+```bash
 npm run preview
 ```
 
-## How to play
+### Run Unit Tests
 
-| Action | Keys |
-| --- | --- |
-| Move | ← / → (or A / D) |
-| Soft drop | ↓ (or S) |
-| Rotate | ↑ / X (or W) |
-| Hard drop | Space |
-| Hold piece | C (or Shift) |
-| Pause / resume | P (or Escape) |
-| Restart after game over | Enter |
+Run the test suite once:
 
-On small screens, use the touch controls below the board. The game includes a seven-piece randomizer, a ghost piece, a hold slot, a five-piece preview, level progression, and a locally saved high score.
+```bash
+npm test
+```
+
+Run unit tests with code coverage report:
+
+```bash
+npm run test:coverage
+```
