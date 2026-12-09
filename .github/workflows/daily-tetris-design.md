@@ -8,9 +8,7 @@ checkout:
   ref: ai-tetris
   fetch-depth: 10
   fetch: ["refs/pulls/open/*"]
-engine:
-  id: gemini
-  model: gemini-3.5-flash-lite
+engine: copilot
 tools:
   edit:
   bash:
