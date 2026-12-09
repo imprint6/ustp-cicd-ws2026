@@ -10,7 +10,7 @@ checkout:
   fetch: ["refs/pulls/open/*"]
 engine:
   id: gemini
-  model: gemini-2.5-flash
+  model: gemini-3.5-flash-lite
 tools:
   edit:
   bash:
