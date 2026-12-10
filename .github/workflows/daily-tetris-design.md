@@ -17,6 +17,7 @@ tools:
     - "git log:*"
 safe-outputs:
   push-to-pull-request-branch:
+    target: "*"
     max: 1
 ---
 
