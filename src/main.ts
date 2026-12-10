@@ -231,12 +231,17 @@ function paintBlock(ctx: CanvasRenderingContext2D, type: PieceType, x: number, y
   const gradient = ctx.createLinearGradient(x, y, x + size, y + size);
   gradient.addColorStop(0, light);
   gradient.addColorStop(1, dark);
+  ctx.save();
+  ctx.shadowColor = light;
+  ctx.shadowBlur = size * 0.18;
   ctx.fillStyle = gradient;
   ctx.fillRect(x + inset, y + inset, size - inset * 2, size - inset * 2);
+  ctx.shadowBlur = 0;
   ctx.fillStyle = 'rgba(255,255,255,0.2)';
   ctx.fillRect(x + inset * 2, y + inset * 2, size - inset * 4, Math.max(1, size * 0.08));
   ctx.fillStyle = 'rgba(8,12,22,0.16)';
   ctx.fillRect(x + inset * 2, y + size - inset * 3, size - inset * 4, Math.max(1, size * 0.06));
+  ctx.restore();
 }
 
 function drawBoard(): void {
