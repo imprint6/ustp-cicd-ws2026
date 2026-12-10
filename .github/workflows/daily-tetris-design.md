@@ -8,7 +8,9 @@ checkout:
   ref: ai-tetris
   fetch-depth: 10
   fetch: ["refs/pulls/open/*"]
-engine: copilot
+engine:
+  id: copilot
+  model: gpt-4.1
 tools:
   edit:
   bash:
