@@ -6,7 +6,7 @@ permissions:
   pull-requests: read
 checkout:
   ref: ai-tetris
-  fetch-depth: 10
+  fetch-depth: 5
   fetch: ["refs/pulls/open/*"]
 engine:
   id: copilot
@@ -15,20 +15,18 @@ tools:
   edit:
   bash:
     - "git log:*"
-    - "npm test"
-    - "npm run build"
 safe-outputs:
   push-to-pull-request-branch:
     max: 1
-  threat-detection: false
 ---
 
-# Tägliches Tetris-Design-Upgrade (nur Branch `ai-tetris`)
+# Tägliches Tetris-Design-Upgrade (Branch `ai-tetris`)
 
-Verbessere jeden Tag genau **einen** visuellen Aspekt des Tetris-Spiels, ohne die Spiellogik zu beschädigen. Du kannst auch neue Features hinufügen, die dir einfallen.
+Verbessere **einen** visuellen Aspekt des Tetris-Spiels, ohne die Spiellogik zu ändern. Du kannst auch neue Features hinufügen, die dir einfallen.
 
-## Ablauf
-1. Prüfe die letzten 5 Commits mit `git log -n 5 --oneline`, um dieselbe Art von Änderung nicht zu wiederholen.
-2. Wähle **eine** fokussierte Design-Verbesserung (z. B. Farbpalette, Line-Clear-Animation, Hard-Drop-Effekt, Ghost-Piece oder HUD-Styling) und setze sie sauber um.
-3. Falls Build- oder Test-Skripte existieren, führe sie aus und stelle sicher, dass alles fehlerfrei läuft.
-4. Pushe die Änderungen ausschließlich über `push_to_pull_request_branch` auf den offenen Draft-PR `#16` (Branch `ai-tetris`). Ändere niemals `main` und erstelle keinen neuen Pull Request.
+## Regeln (wichtig für geringen Token-Verbrauch)
+- Lies **niemals** `package-lock.json`, `yarn.lock`, `node_modules/`, `dist/` oder `.github/`.
+- Prüfe kurz `git log -n 3 --oneline`.
+- Wähle **eine** kleine, sichtbare Design-Verbesserung (z. B. Farbpalette, Glow-Effekt, Line-Clear-Animation, Ghost-Piece oder Score-Anzeige) und ändere maximal 1–2 Quelldateien.
+- Führe **kein** `npm run build` aus (das übernimmt der anschließende Publish-Workflow).
+- Pushe die Änderung sofort über `push_to_pull_request_branch` auf PR `#16` (`ai-tetris`). Ändere nicht `main`.
