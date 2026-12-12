@@ -40,7 +40,21 @@ h1 span { color: #b48aff; }
 .panel-label { height: 25px; display: flex; align-items: center; gap: 9px; color: #9ca6bb; font-size: 9px; letter-spacing: .16em; }
 .label-line { height: 1px; flex: 1; background: var(--line); }
 .stat-card { position: relative; overflow: hidden; background: linear-gradient(140deg, rgba(28,34,49,.92), rgba(17,21,32,.91)); border: 1px solid rgba(157,171,199,.12); border-radius: 5px; }
-.score-card { height: 101px; padding: 15px 15px; border-color: rgba(180,138,255,.26); }
+.score-card { height: 101px; padding: 15px 15px; border-color: rgba(180,138,255,.26); position: relative; overflow: visible; }
+.score-card-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 120px;
+  height: 40px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(16px);
+  background: radial-gradient(ellipse at center, #b48aff55 0%, #58dcea33 60%, transparent 100%);
+  opacity: 0.7;
+}
+.score-card strong { position: relative; z-index: 1; }
 .stat-label { display: block; color: #7f899e; font-size: 9px; letter-spacing: .13em; }
 .stat-card strong { display: block; margin-top: 8px; color: #f2effa; font-family: var(--mono); font-size: 22px; font-weight: 400; letter-spacing: .015em; }
 .score-spark { position: absolute; right: 12px; top: 12px; color: #b48aff; font-size: 17px; }
