@@ -258,20 +258,7 @@ function drawBoard(): void {
     context.beginPath(); context.moveTo(0, y * CELL + 0.5); context.lineTo(gameCanvas.width, y * CELL + 0.5); context.stroke();
   }
 
-  board.forEach((row, y) => row.forEach((type, x) => {
-    if (type) {
-      if (flashRows.includes(y)) {
-        context.save();
-        context.globalAlpha = 0.85;
-        context.shadowColor = '#fffbe6';
-        context.shadowBlur = 24;
-        paintBlock(context, type, x * CELL, y * CELL, CELL);
-        context.restore();
-      } else {
-        paintBlock(context, type, x * CELL, y * CELL, CELL);
-      }
-    }
-  }));
+  board.forEach((row, y) => row.forEach((type, x) => { if (type) paintBlock(context, type, x * CELL, y * CELL, CELL); }));
 
   if (!gameOver) {
     let ghostY = active.y;
