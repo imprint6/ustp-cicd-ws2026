@@ -54,7 +54,11 @@ h1 span { color: #b48aff; }
   background: radial-gradient(ellipse at center, #b48aff55 0%, #58dcea33 60%, transparent 100%);
   opacity: 0.7;
 }
-.score-card strong { position: relative; z-index: 1; }
+.score-card strong { position: relative; z-index: 1; transition: color 0.25s, text-shadow 0.25s; }
+.score-card strong.score-pop {
+  color: #ffd166;
+  text-shadow: 0 0 12px #ffd166cc, 0 0 32px #fff2;
+}
 .stat-label { display: block; color: #7f899e; font-size: 9px; letter-spacing: .13em; }
 .stat-card strong { display: block; margin-top: 8px; color: #f2effa; font-family: var(--mono); font-size: 22px; font-weight: 400; letter-spacing: .015em; }
 .score-spark { position: absolute; right: 12px; top: 12px; color: #b48aff; font-size: 17px; }

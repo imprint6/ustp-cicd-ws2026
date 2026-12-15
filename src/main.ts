@@ -183,7 +183,15 @@ function readBest(): number {
 }
 
 function updateStats(): void {
-  scoreElement.textContent = String(score).padStart(6, '0');
+  const prev = scoreElement.textContent;
+  const next = String(score).padStart(6, '0');
+  scoreElement.textContent = next;
+  if (prev !== next) {
+    scoreElement.classList.remove('score-pop');
+    void scoreElement.offsetWidth;
+    scoreElement.classList.add('score-pop');
+    setTimeout(() => scoreElement.classList.remove('score-pop'), 350);
+  }
   bestElement.textContent = String(best).padStart(6, '0');
   levelElement.textContent = String(level).padStart(2, '0');
   linesElement.textContent = String(lines).padStart(2, '0');
