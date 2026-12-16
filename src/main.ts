@@ -281,9 +281,6 @@ function drawBoard(): void {
       paintBlock(context, active.type, px, py, CELL);
       context.globalAlpha = 1.0;
       context.restore();
-      context.strokeStyle = 'rgba(190, 204, 229, 0.32)';
-      context.lineWidth = 1;
-      context.strokeRect(px + 3.5, py + 3.5, CELL - 7, CELL - 7);
     }));
     active.matrix.forEach((row, y) => row.forEach((value, x) => {
       if (value) paintBlock(context, active.type, (active.x + x) * CELL, (active.y + y) * CELL, CELL);
