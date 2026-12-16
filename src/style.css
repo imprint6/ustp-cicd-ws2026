@@ -58,6 +58,14 @@ h1 span { color: #b48aff; }
 .score-card strong.score-pop {
   color: #ffd166;
   text-shadow: 0 0 12px #ffd166cc, 0 0 32px #fff2;
+  animation: score-pop-bounce 0.35s cubic-bezier(.23,1.5,.32,1) 1;
+}
+
+@keyframes score-pop-bounce {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.22); }
+  60% { transform: scale(0.96); }
+  100% { transform: scale(1); }
 }
 .stat-label { display: block; color: #7f899e; font-size: 9px; letter-spacing: .13em; }
 .stat-card strong { display: block; margin-top: 8px; color: #f2effa; font-family: var(--mono); font-size: 22px; font-weight: 400; letter-spacing: .015em; }
