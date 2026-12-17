@@ -252,7 +252,7 @@ function paintBlock(ctx: CanvasRenderingContext2D, type: PieceType, x: number, y
   ctx.restore();
 }
 
-function drawBoard(): void {
+function drawBoard(time?: number): void {
   context.clearRect(0, 0, gameCanvas.width, gameCanvas.height);
   context.fillStyle = '#0c101a';
   context.fillRect(0, 0, gameCanvas.width, gameCanvas.height);
@@ -271,14 +271,18 @@ function drawBoard(): void {
   if (!gameOver) {
     let ghostY = active.y;
     while (!collision(active, 0, ghostY - active.y + 1)) ghostY++;
-    // Draw ghost piece with semi-transparent fill
+    // Draw ghost piece with animated glow
+    const glowPulse = 0.5 + 0.5 * Math.sin((time ?? performance.now()) / 350);
     active.matrix.forEach((row, y) => row.forEach((value, x) => {
       if (!value || ghostY + y < 0) return;
       const px = (active.x + x) * CELL;
       const py = (ghostY + y) * CELL;
       context.save();
       context.globalAlpha = 0.22;
+      context.shadowColor = '#b48aff';
+      context.shadowBlur = 18 + 18 * glowPulse;
       paintBlock(context, active.type, px, py, CELL);
+      context.shadowBlur = 0;
       context.globalAlpha = 1.0;
       context.restore();
       context.strokeStyle = 'rgba(190, 204, 229, 0.32)';
@@ -325,7 +329,7 @@ function render(time: number): void {
       lastDrop = time;
     }
   }
-  drawBoard();
+  drawBoard(time);
   drawPreview(holdContext, [held], 1);
   drawPreview(nextContext, upcoming.slice(0, 5), 5);
   animationFrame = requestAnimationFrame(render);
