@@ -61,6 +61,19 @@ h1 span { color: #b48aff; }
   animation: score-pop-bounce 0.35s cubic-bezier(.23,1.5,.32,1) 1;
 }
 
+/* New: subtle animated rainbow border for score-card */
+.score-card {
+  border-width: 2px;
+  border-style: solid;
+  border-image: linear-gradient(90deg, #b48aff, #58dcea, #ffd166, #ff6b85, #b48aff) 1;
+  animation: rainbow-border 3.5s linear infinite;
+}
+
+@keyframes rainbow-border {
+  0% { border-image-source: linear-gradient(90deg, #b48aff, #58dcea, #ffd166, #ff6b85, #b48aff); }
+  100% { border-image-source: linear-gradient(450deg, #b48aff, #58dcea, #ffd166, #ff6b85, #b48aff); }
+}
+
 @keyframes score-pop-bounce {
   0% { transform: scale(1); }
   30% { transform: scale(1.22); }
