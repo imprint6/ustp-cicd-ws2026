@@ -183,7 +183,15 @@ function readBest(): number {
 }
 
 function updateStats(): void {
-  scoreElement.textContent = String(score).padStart(6, '0');
+  const prev = scoreElement.textContent;
+  const next = String(score).padStart(6, '0');
+  scoreElement.textContent = next;
+  if (prev !== next) {
+    scoreElement.classList.remove('score-pop');
+    void scoreElement.offsetWidth;
+    scoreElement.classList.add('score-pop');
+    setTimeout(() => scoreElement.classList.remove('score-pop'), 350);
+  }
   bestElement.textContent = String(best).padStart(6, '0');
   levelElement.textContent = String(level).padStart(2, '0');
   linesElement.textContent = String(lines).padStart(2, '0');
@@ -231,12 +239,17 @@ function paintBlock(ctx: CanvasRenderingContext2D, type: PieceType, x: number, y
   const gradient = ctx.createLinearGradient(x, y, x + size, y + size);
   gradient.addColorStop(0, light);
   gradient.addColorStop(1, dark);
+  ctx.save();
+  ctx.shadowColor = light;
+  ctx.shadowBlur = size * 0.18;
   ctx.fillStyle = gradient;
   ctx.fillRect(x + inset, y + inset, size - inset * 2, size - inset * 2);
+  ctx.shadowBlur = 0;
   ctx.fillStyle = 'rgba(255,255,255,0.2)';
   ctx.fillRect(x + inset * 2, y + inset * 2, size - inset * 4, Math.max(1, size * 0.08));
   ctx.fillStyle = 'rgba(8,12,22,0.16)';
   ctx.fillRect(x + inset * 2, y + size - inset * 3, size - inset * 4, Math.max(1, size * 0.06));
+  ctx.restore();
 }
 
 function drawBoard(): void {
@@ -258,10 +271,16 @@ function drawBoard(): void {
   if (!gameOver) {
     let ghostY = active.y;
     while (!collision(active, 0, ghostY - active.y + 1)) ghostY++;
+    // Draw ghost piece with semi-transparent fill
     active.matrix.forEach((row, y) => row.forEach((value, x) => {
       if (!value || ghostY + y < 0) return;
       const px = (active.x + x) * CELL;
       const py = (ghostY + y) * CELL;
+      context.save();
+      context.globalAlpha = 0.22;
+      paintBlock(context, active.type, px, py, CELL);
+      context.globalAlpha = 1.0;
+      context.restore();
       context.strokeStyle = 'rgba(190, 204, 229, 0.32)';
       context.lineWidth = 1;
       context.strokeRect(px + 3.5, py + 3.5, CELL - 7, CELL - 7);
