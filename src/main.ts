@@ -285,8 +285,17 @@ function drawBoard(): void {
       context.lineWidth = 1;
       context.strokeRect(px + 3.5, py + 3.5, CELL - 7, CELL - 7);
     }));
+    // Draw active piece with a glow effect
     active.matrix.forEach((row, y) => row.forEach((value, x) => {
-      if (value) paintBlock(context, active.type, (active.x + x) * CELL, (active.y + y) * CELL, CELL);
+      if (!value) return;
+      const px = (active.x + x) * CELL;
+      const py = (active.y + y) * CELL;
+      // Glow shadow
+      context.save();
+      context.shadowColor = COLORS[active.type][0];
+      context.shadowBlur = CELL * 0.7;
+      paintBlock(context, active.type, px, py, CELL);
+      context.restore();
     }));
   }
 }
