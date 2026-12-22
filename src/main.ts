@@ -272,6 +272,8 @@ function drawBoard(): void {
     let ghostY = active.y;
     while (!collision(active, 0, ghostY - active.y + 1)) ghostY++;
     // Draw ghost piece with semi-transparent fill
+    // Ghost piece: animated glowing border
+    const ghostGlow = Math.abs(Math.sin(Date.now() / 600));
     active.matrix.forEach((row, y) => row.forEach((value, x) => {
       if (!value || ghostY + y < 0) return;
       const px = (active.x + x) * CELL;
@@ -280,10 +282,13 @@ function drawBoard(): void {
       context.globalAlpha = 0.22;
       paintBlock(context, active.type, px, py, CELL);
       context.globalAlpha = 1.0;
-      context.restore();
-      context.strokeStyle = 'rgba(190, 204, 229, 0.32)';
-      context.lineWidth = 1;
+      context.strokeStyle = `rgba(180, 138, 255, ${0.22 + 0.33 * ghostGlow})`;
+      context.lineWidth = 2.2 + 1.5 * ghostGlow;
+      context.shadowColor = `rgba(180, 138, 255, ${0.18 + 0.22 * ghostGlow})`;
+      context.shadowBlur = 8 + 10 * ghostGlow;
       context.strokeRect(px + 3.5, py + 3.5, CELL - 7, CELL - 7);
+      context.shadowBlur = 0;
+      context.restore();
     }));
     // Draw active piece with a glow effect
     active.matrix.forEach((row, y) => row.forEach((value, x) => {

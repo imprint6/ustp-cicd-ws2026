@@ -61,6 +61,17 @@ h1 span { color: #b48aff; }
   animation: score-pop-bounce 0.35s cubic-bezier(.23,1.5,.32,1) 1;
 }
 
+@keyframes ghost-glow {
+  0% { box-shadow: 0 0 0px 0px #b48aff44; }
+  50% { box-shadow: 0 0 12px 4px #b48aff55; }
+  100% { box-shadow: 0 0 0px 0px #b48aff44; }
+}
+
+.ghost-piece-glow {
+  animation: ghost-glow 1.2s infinite;
+}
+
+
 /* New: subtle animated rainbow border for score-card */
 .score-card {
   border-width: 2px;
