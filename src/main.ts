@@ -143,6 +143,9 @@ function hardDrop(): void {
   lockPiece();
 }
 
+let clearingRows: number[] = [];
+let clearAnimFrame = 0;
+
 function lockPiece(): void {
   for (let y = 0; y < active.matrix.length; y++) {
     for (let x = 0; x < active.matrix[y].length; x++) {
@@ -153,9 +156,41 @@ function lockPiece(): void {
     }
   }
 
+  // Find which rows will be cleared
+  clearingRows = [];
+  for (let y = 0; y < board.length; y++) {
+    if (board[y].every(cell => cell !== null)) clearingRows.push(y);
+  }
+
+  if (clearingRows.length > 0) {
+    clearAnimFrame = 0;
+    animateLineClear();
+  } else {
+    finalizeLockPiece();
+  }
+}
+
+function animateLineClear() {
+  clearAnimFrame++;
+  drawBoard(true);
+  if (clearAnimFrame < 7) {
+    setTimeout(animateLineClear, 18);
+  } else {
+    // Actually clear the rows
+    const { board: nextBoard, cleared } = clearCompletedRows(board);
+    board = nextBoard;
+    score += calculateScoreReward(cleared, level);
+    lines += cleared;
+    level = Math.floor(lines / 10) + 1;
+    clearingRows = [];
+    updateStats();
+    spawnNext();
+  }
+}
+
+function finalizeLockPiece() {
   const { board: nextBoard, cleared } = clearCompletedRows(board);
   board = nextBoard;
-
   if (cleared > 0) {
     score += calculateScoreReward(cleared, level);
     lines += cleared;
@@ -252,7 +287,7 @@ function paintBlock(ctx: CanvasRenderingContext2D, type: PieceType, x: number, y
   ctx.restore();
 }
 
-function drawBoard(): void {
+function drawBoard(lineClearAnim = false): void {
   context.clearRect(0, 0, gameCanvas.width, gameCanvas.height);
   context.fillStyle = '#0c101a';
   context.fillRect(0, 0, gameCanvas.width, gameCanvas.height);
@@ -266,9 +301,23 @@ function drawBoard(): void {
     context.beginPath(); context.moveTo(0, y * CELL + 0.5); context.lineTo(gameCanvas.width, y * CELL + 0.5); context.stroke();
   }
 
-  board.forEach((row, y) => row.forEach((type, x) => { if (type) paintBlock(context, type, x * CELL, y * CELL, CELL); }));
+  board.forEach((row, y) => row.forEach((type, x) => {
+    if (type) {
+      // Highlight clearing rows
+      if (lineClearAnim && clearingRows.includes(y)) {
+        context.save();
+        context.globalAlpha = 0.7 + 0.3 * Math.sin(clearAnimFrame * Math.PI / 6);
+        context.fillStyle = '#fff';
+        context.fillRect(x * CELL, y * CELL, CELL, CELL);
+        context.globalAlpha = 1.0;
+        context.restore();
+      } else {
+        paintBlock(context, type, x * CELL, y * CELL, CELL);
+      }
+    }
+  }));
 
-  if (!gameOver) {
+  if (!gameOver && !lineClearAnim) {
     let ghostY = active.y;
     while (!collision(active, 0, ghostY - active.y + 1)) ghostY++;
     // Draw ghost piece with semi-transparent fill
@@ -326,16 +375,18 @@ function drawPreview(ctx: CanvasRenderingContext2D, types: (PieceType | null)[],
 }
 
 function render(time: number): void {
-  if (!paused && !gameOver) {
+  if (!paused && !gameOver && clearingRows.length === 0) {
     const interval = calculateDropInterval(level);
     if (time - lastDrop >= interval) {
       if (!move(0, 1)) lockPiece();
       lastDrop = time;
     }
   }
-  drawBoard();
-  drawPreview(holdContext, [held], 1);
-  drawPreview(nextContext, upcoming.slice(0, 5), 5);
+  if (clearingRows.length === 0) {
+    drawBoard();
+    drawPreview(holdContext, [held], 1);
+    drawPreview(nextContext, upcoming.slice(0, 5), 5);
+  }
   animationFrame = requestAnimationFrame(render);
 }
 
