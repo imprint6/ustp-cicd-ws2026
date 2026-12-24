@@ -55,6 +55,28 @@ h1 span { color: #b48aff; }
   opacity: 0.7;
 }
 .score-card strong { position: relative; z-index: 1; transition: color 0.25s, text-shadow 0.25s; }
+
+/* Add animated score increment effect */
+.score-increment {
+  position: absolute;
+  left: 50%;
+  top: 38px;
+  transform: translateX(-50%);
+  color: #ffd166;
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 700;
+  pointer-events: none;
+  opacity: 0;
+  animation: score-increment-float 0.8s cubic-bezier(.23,1.5,.32,1) forwards;
+  text-shadow: 0 0 8px #ffd166cc, 0 0 18px #fff2;
+}
+@keyframes score-increment-float {
+  0% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  60% { opacity: 1; transform: translateX(-50%) translateY(-18px); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-32px); }
+}
+
 .score-card strong.score-pop {
   color: #ffd166;
   text-shadow: 0 0 12px #ffd166cc, 0 0 32px #fff2;

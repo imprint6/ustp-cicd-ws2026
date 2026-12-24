@@ -217,6 +217,7 @@ function readBest(): number {
   }
 }
 
+let lastScore = 0;
 function updateStats(): void {
   const prev = scoreElement.textContent;
   const next = String(score).padStart(6, '0');
@@ -226,7 +227,20 @@ function updateStats(): void {
     void scoreElement.offsetWidth;
     scoreElement.classList.add('score-pop');
     setTimeout(() => scoreElement.classList.remove('score-pop'), 350);
+    // Animated score increment
+    const diff = score - lastScore;
+    if (diff > 0) {
+      const increment = document.createElement('span');
+      increment.className = 'score-increment';
+      increment.textContent = `+${diff}`;
+      const parent = scoreElement.parentElement;
+      if (parent) {
+        parent.appendChild(increment);
+        setTimeout(() => increment.remove(), 850);
+      }
+    }
   }
+  lastScore = score;
   bestElement.textContent = String(best).padStart(6, '0');
   levelElement.textContent = String(level).padStart(2, '0');
   linesElement.textContent = String(lines).padStart(2, '0');
