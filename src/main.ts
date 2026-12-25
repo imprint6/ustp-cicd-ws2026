@@ -46,6 +46,17 @@ const bestElement = getElement<HTMLElement>('#best');
 const levelElement = getElement<HTMLElement>('#level');
 const linesElement = getElement<HTMLElement>('#lines');
 const holdStatus = getElement<HTMLElement>('#hold-status');
+const timerLabel = document.createElement('span');
+timerLabel.className = 'timer-label';
+timerLabel.textContent = 'TIME';
+const timerValue = document.createElement('span');
+timerValue.className = 'timer-value';
+timerValue.id = 'timer';
+timerValue.textContent = '00:00';
+scoreElement.parentElement?.appendChild(timerLabel);
+scoreElement.parentElement?.appendChild(timerValue);
+let startTime = Date.now();
+let elapsed = 0;
 
 const context = get2dContext(gameCanvas);
 const holdContext = get2dContext(holdCanvas);
@@ -265,6 +276,10 @@ function restart(): void {
   overlay.hidden = true;
   holdStatus.textContent = 'SAVE FOR LATER';
   lastDrop = performance.now();
+  startTime = Date.now();
+  elapsed = 0;
+  const timerElem = document.getElementById('timer');
+  if (timerElem) timerElem.textContent = '00:00';
   updateStats();
 }
 
@@ -375,6 +390,14 @@ function drawPreview(ctx: CanvasRenderingContext2D, types: (PieceType | null)[],
 }
 
 function render(time: number): void {
+  // Timer update
+  if (!paused && !gameOver) {
+    elapsed = Math.floor((Date.now() - startTime) / 1000);
+    const min = Math.floor(elapsed / 60).toString().padStart(2, '0');
+    const sec = (elapsed % 60).toString().padStart(2, '0');
+    const timerElem = document.getElementById('timer');
+    if (timerElem) timerElem.textContent = `${min}:${sec}`;
+  }
   if (!paused && !gameOver && clearingRows.length === 0) {
     const interval = calculateDropInterval(level);
     if (time - lastDrop >= interval) {
