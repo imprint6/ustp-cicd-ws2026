@@ -61,6 +61,29 @@ h1 span { color: #b48aff; }
   animation: score-pop-bounce 0.35s cubic-bezier(.23,1.5,.32,1) 1;
 }
 
+/* New: animated sparkle effect for score pop */
+.score-card strong.score-pop::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 38px;
+  height: 38px;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(1.1);
+  background: radial-gradient(circle, #fffbe7cc 0%, #ffd16644 60%, transparent 100%);
+  opacity: 0.85;
+  animation: score-sparkle 0.35s cubic-bezier(.23,1.5,.32,1) 1;
+  z-index: 2;
+}
+
+@keyframes score-sparkle {
+  0% { opacity: 0.7; transform: translate(-50%, -50%) scale(0.7); }
+  60% { opacity: 1; transform: translate(-50%, -50%) scale(1.25); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.7); }
+}
+
+
 /* New: subtle animated rainbow border for score-card */
 .score-card {
   border-width: 2px;
