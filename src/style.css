@@ -40,7 +40,69 @@ h1 span { color: #b48aff; }
 .panel-label { height: 25px; display: flex; align-items: center; gap: 9px; color: #9ca6bb; font-size: 9px; letter-spacing: .16em; }
 .label-line { height: 1px; flex: 1; background: var(--line); }
 .stat-card { position: relative; overflow: hidden; background: linear-gradient(140deg, rgba(28,34,49,.92), rgba(17,21,32,.91)); border: 1px solid rgba(157,171,199,.12); border-radius: 5px; }
-.score-card { height: 101px; padding: 15px 15px; border-color: rgba(180,138,255,.26); }
+.score-card { height: 101px; padding: 15px 15px; border-color: rgba(180,138,255,.26); position: relative; overflow: visible; }
+.score-card-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 120px;
+  height: 40px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(16px);
+  background: radial-gradient(ellipse at center, #b48aff55 0%, #58dcea33 60%, transparent 100%);
+  opacity: 0.7;
+}
+.score-card strong { position: relative; z-index: 1; transition: color 0.25s, text-shadow 0.25s; }
+.score-card strong.score-pop {
+  color: #ffd166;
+  text-shadow: 0 0 12px #ffd166cc, 0 0 32px #fff2;
+  animation: score-pop-bounce 0.35s cubic-bezier(.23,1.5,.32,1) 1;
+}
+
+/* New: animated sparkle effect for score pop */
+.score-card strong.score-pop::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 38px;
+  height: 38px;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(1.1);
+  background: radial-gradient(circle, #fffbe7cc 0%, #ffd16644 60%, transparent 100%);
+  opacity: 0.85;
+  animation: score-sparkle 0.35s cubic-bezier(.23,1.5,.32,1) 1;
+  z-index: 2;
+}
+
+@keyframes score-sparkle {
+  0% { opacity: 0.7; transform: translate(-50%, -50%) scale(0.7); }
+  60% { opacity: 1; transform: translate(-50%, -50%) scale(1.25); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.7); }
+}
+
+
+/* New: subtle animated rainbow border for score-card */
+.score-card {
+  border-width: 2px;
+  border-style: solid;
+  border-image: linear-gradient(90deg, #b48aff, #58dcea, #ffd166, #ff6b85, #b48aff) 1;
+  animation: rainbow-border 3.5s linear infinite;
+}
+
+@keyframes rainbow-border {
+  0% { border-image-source: linear-gradient(90deg, #b48aff, #58dcea, #ffd166, #ff6b85, #b48aff); }
+  100% { border-image-source: linear-gradient(450deg, #b48aff, #58dcea, #ffd166, #ff6b85, #b48aff); }
+}
+
+@keyframes score-pop-bounce {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.22); }
+  60% { transform: scale(0.96); }
+  100% { transform: scale(1); }
+}
 .stat-label { display: block; color: #7f899e; font-size: 9px; letter-spacing: .13em; }
 .stat-card strong { display: block; margin-top: 8px; color: #f2effa; font-family: var(--mono); font-size: 22px; font-weight: 400; letter-spacing: .015em; }
 .score-spark { position: absolute; right: 12px; top: 12px; color: #b48aff; font-size: 17px; }
