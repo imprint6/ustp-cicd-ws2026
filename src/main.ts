@@ -321,13 +321,19 @@ function drawBoard(lineClearAnim = false): void {
     let ghostY = active.y;
     while (!collision(active, 0, ghostY - active.y + 1)) ghostY++;
     // Draw ghost piece with semi-transparent fill
+    // Ghost piece with animated glow
     active.matrix.forEach((row, y) => row.forEach((value, x) => {
       if (!value || ghostY + y < 0) return;
       const px = (active.x + x) * CELL;
       const py = (ghostY + y) * CELL;
       context.save();
-      context.globalAlpha = 0.22;
+      // Animated glow effect
+      const glowAlpha = 0.22 + 0.18 * Math.sin(Date.now() / 300);
+      context.shadowColor = '#b48aff';
+      context.shadowBlur = 18 + 8 * Math.abs(Math.sin(Date.now() / 600));
+      context.globalAlpha = glowAlpha;
       paintBlock(context, active.type, px, py, CELL);
+      context.shadowBlur = 0;
       context.globalAlpha = 1.0;
       context.restore();
       context.strokeStyle = 'rgba(190, 204, 229, 0.32)';
