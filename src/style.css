@@ -62,6 +62,18 @@ h1 span { color: #b48aff; }
 }
 
 /* New: animated sparkle effect for score pop */
+
+/* Subtle pulse for nonzero score */
+.score-card strong:not(.score-pop):not([data-score='000000']) {
+  animation: score-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes score-pulse {
+  0% { text-shadow: 0 0 6px #ffd16633, 0 0 0 #fff0; }
+  50% { text-shadow: 0 0 14px #ffd16677, 0 0 8px #fff2; }
+  100% { text-shadow: 0 0 6px #ffd16633, 0 0 0 #fff0; }
+}
+
 .score-card strong.score-pop::after {
   content: '';
   position: absolute;

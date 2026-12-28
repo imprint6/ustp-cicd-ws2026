@@ -221,6 +221,7 @@ function updateStats(): void {
   const prev = scoreElement.textContent;
   const next = String(score).padStart(6, '0');
   scoreElement.textContent = next;
+  scoreElement.setAttribute('data-score', next);
   if (prev !== next) {
     scoreElement.classList.remove('score-pop');
     void scoreElement.offsetWidth;
