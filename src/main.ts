@@ -130,6 +130,12 @@ function holdPiece(): void {
   }
   canHold = false;
   holdStatus.textContent = 'HOLD USED';
+  // Add glow effect to held piece
+  const holdCanvas = document.getElementById('hold-canvas');
+  if (holdCanvas) {
+    holdCanvas.classList.add('glow');
+    setTimeout(() => holdCanvas.classList.remove('glow'), 400);
+  }
 }
 
 function hardDrop(): void {
