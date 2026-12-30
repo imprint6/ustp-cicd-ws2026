@@ -365,9 +365,15 @@ function drawPreview(ctx: CanvasRenderingContext2D, types: (PieceType | null)[],
     const shapeHeight = matrix.length * tile;
     const startX = (width - shapeWidth) / 2;
     const startY = index * slotHeight + (slotHeight - shapeHeight) / 2;
+    // Add glow effect for preview pieces
+    ctx.save();
+    ctx.shadowColor = COLORS[type][0];
+    ctx.shadowBlur = 14;
     matrix.forEach((row, y) => row.forEach((value, x) => {
       if (value) paintBlock(ctx, type, startX + x * tile, startY + y * tile, tile);
     }));
+    ctx.shadowBlur = 0;
+    ctx.restore();
     if (index > 0) {
       ctx.strokeStyle = 'rgba(145, 163, 194, 0.09)';
       ctx.beginPath(); ctx.moveTo(14, index * slotHeight); ctx.lineTo(width - 14, index * slotHeight); ctx.stroke();
